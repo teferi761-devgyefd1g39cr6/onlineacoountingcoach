@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Accounting Coach | Dr. Teferi Deyuu</title>
+    <style>
+        :root {
+            --primary-slate: #0f172a;
+            --secondary-slate: #1e293b;
+            --card-bg: #ffffff;
+            --accent-navy: #1e3a8a;
+            --accent-gold: #b45309;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --bg-light: #f8fafc;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: var(--text-main); background-color: var(--bg-light); }
+
+        /* Top Bar */
+        .top-bar { background: var(--primary-slate); color: #e2e8f0; text-align: center; padding: 0.5rem 1rem; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px; border-bottom: 2px solid var(--accent-gold); }
+
+        /* Header / Brand */
+        header { background: var(--card-bg); padding: 2.5rem 1rem; text-align: center; border-bottom: 1px solid var(--border-light); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .logo-container { width: 110px; height: 110px; margin: 0 auto 1.2rem; border-radius: 50%; overflow: hidden; border: 2px solid var(--accent-navy); box-shadow: 0 4px 12px rgba(30,58,138,0.15); }
+        .logo-img { width: 100%; height: 100%; object-fit: cover; }
+        header h1 { font-size: 2.2rem; margin-bottom: 0.2rem; color: var(--primary-slate); font-weight: 700; }
+        .coach-subtitle { font-size: 1.05rem; color: var(--accent-gold); font-weight: 600; margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        header p { font-size: 0.95rem; color: var(--text-muted); font-style: italic; }
+
+        /* Navigation */
+        nav { display: flex; justify-content: center; background: var(--secondary-slate); padding: 0.9rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        nav a { margin: 0 20px; text-decoration: none; color: #f8fafc; font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+        nav a:hover { color: #fbbf24; }
+
+        /* Container */
+        .container { max-width: 1100px; margin: auto; padding: 40px 20px; }
+
+        /* Hero Section */
+        .hero { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; align-items: center; margin-bottom: 50px; background: var(--card-bg); padding: 40px; border-radius: 8px; border: 1px solid var(--border-light); box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+        .hero-text h2 { color: var(--primary-slate); font-size: 1.9rem; margin-bottom: 15px; font-weight: 700; line-height: 1.3; }
+        .hero-text p { color: var(--text-main); font-size: 1.02rem; line-height: 1.7; margin-bottom: 15px; }
+        .hero-card { background: var(--bg-light); border-left: 4px solid var(--accent-navy); padding: 20px; border-radius: 4px; border-top: 1px solid var(--border-light); border-right: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+        .hero-card h3 { color: var(--accent-navy); margin-bottom: 12px; font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .hero-card ul { list-style: none; }
+        .hero-card ul li { padding: 6px 0; color: var(--text-main); font-size: 0.92rem; border-bottom: 1px solid var(--border-light); }
+        .hero-card ul li:last-child { border-bottom: none; }
+
+        /* Sections */
+        section { margin-bottom: 50px; }
+        section h2 { font-size: 1.6rem; color: var(--primary-slate); margin-bottom: 25px; text-align: center; font-weight: 700; }
+
+        /* Courses / Modules Grid */
+        .courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+        .course-card { background: var(--card-bg); border: 1px solid var(--border-light); padding: 30px 20px; border-radius: 8px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.02); transition: transform 0.2s, box-shadow 0.2s; }
+        .course-card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .course-card h3 { color: var(--accent-navy); margin-bottom: 10px; font-size: 1.15rem; font-weight: 700; }
+        .course-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+
+        /* Resource Hub Box */
+        .resource-box { background: var(--card-bg); border: 1px solid var(--border-light); padding: 40px; border-radius: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+        .resource-box h3 { color: var(--primary-slate); margin-bottom: 10px; font-size: 1.3rem; font-weight: 700; }
+        .resource-box p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+        .resource-form input[type="email"] { width: 100%; padding: 12px 14px; margin-bottom: 12px; background: var(--bg-light); border: 1px solid var(--border-light); border-radius: 4px; color: var(--text-main); font-size: 0.95rem; }
+        .resource-form input[type="email"]:focus { outline: none; border-color: var(--accent-navy); background: #fff; }
+        .btn { display: inline-block; background: var(--accent-navy); color: #fff; padding: 12px 24px; text-decoration: none; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; width: 100%; text-align: center; transition: background 0.2s; font-size: 0.95rem; }
+        .btn:hover { background: #1d4ed8; }
+
+        /* Student Portal Section */
+        .portal-section { background: var(--card-bg); border: 1px solid var(--border-light); padding: 40px; border-radius: 8px; max-width: 550px; margin: 0 auto; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+        .portal-section h2 { margin-bottom: 8px; }
+        .portal-section p { color: var(--text-muted); margin-bottom: 25px; font-size: 0.95rem; text-align: center; }
+        .portal-inputs { display: flex; flex-direction: column; gap: 14px; }
+        .portal-inputs input, .portal-inputs select { padding: 12px 14px; border-radius: 4px; background: var(--bg-light); border: 1px solid var(--border-light); color: var(--text-main); font-size: 0.95rem; width: 100%; }
+        .portal-inputs input:focus, .portal-inputs select:focus { outline: none; border-color: var(--accent-navy); background: #fff; }
+        .portal-inputs select option { background: #fff; color: var(--text-main); }
+        
+        #university-field { display: none; }
+
+        /* Footer & Socials */
+        footer { background: var(--primary-slate); color: var(--text-muted); text-align: center; padding: 40px 20px; border-top: 1px solid var(--border-light); }
+        footer p { font-size: 0.9rem; margin-bottom: 6px; color: #cbd5e1; }
+        footer p.footer-sub { font-size: 0.82rem; color: #94a3b8; }
+        .social-links { margin-top: 20px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .social-btn { background: var(--secondary-slate); border: 1px solid rgba(255,255,255,0.1); color: #f8fafc; padding: 8px 16px; border-radius: 4px; text-decoration: none; font-weight: 500; font-size: 0.88rem; transition: background 0.2s, border-color 0.2s; }
+        .social-btn:hover { background: var(--accent-navy); border-color: transparent; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; padding: 25px; }
+            .resource-box { grid-template-columns: 1fr; padding: 25px; }
+            nav { flex-direction: column; align-items: center; gap: 8px; }
+            nav a { margin: 4px 0; }
+        }
+    </style>
+    <script>
+        function handlePositionChange(selectObject) {
+            var universityField = document.getElementById('university-field');
+            if (selectObject.value === 'student') {
+                universityField.style.display = 'block';
+                document.getElementById('university-input').setAttribute('required', 'true');
+            } else {
+                universityField.style.display = 'none';
+                document.getElementById('university-input').removeAttribute('required');
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="top-bar">
+        PROFESSIONAL ACADEMIC COACHING • IFRS & IPSAS STANDARDS • CORPORATE ACCOUNTING MASTERY
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <img src="image_6bf7c5.jpg" alt="Online Accounting Coach Logo" class="logo-img">
+        </div>
+        <h1>Online Accounting Coach</h1>
+        <div class="coach-subtitle">Lead Instructor: Dr. Teferi Deyuu</div>
+        <p>Your Path to Financial Clarity & Success</p>
+    </header>
+
+    <nav>
+        <a href="#about">The Coach</a>
+        <a href="#courses">Courses & Services</a>
+        <a href="#resources">Free Resources</a>
+        <a href="#portal">Student Portal</a>
+    </nav>
+
+    <div class="container">
+        
+        <!-- About Section -->
+        <section id="about" class="hero">
+            <div class="hero-text">
+                <h2>Rigorous Academic Guidance & Real-World Skills</h2>
+                <p>Course curriculum and mentorship are delivered directly by <strong>Dr. Teferi Deyuu</strong>. Designed for accounting students, professionals, and exam candidates, our platform blends formal academic theory, advanced compliance standards, and practical corporate frameworks to ensure your professional excellence.</p>
+            </div>
+            <div class="hero-card">
+                <h3>Core Pillars</h3>
+                <ul>
+                    <li>Exam Passing Frameworks</li>
+                    <li>IFRS & IPSAS Deep Dives</li>
+                    <li>Corporate Accounting Practice</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Courses / Core Modules -->
+        <section id="courses">
+            <h2>Core Modules & Specializations</h2>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <h3>Financial Accounting</h3>
+                    <p>Master ledger structures, financial statements, and rigorous international standard adaptations.</p>
+                </div>
+                <div class="course-card">
+                    <h3>Cost Accounting</h3>
+                    <p>Learn cost behavior, budgeting matrices, variance analysis, and managerial decision-making.</p>
+                </div>
+                <div class="course-card">
+                    <h3>Financial Management</h3>
+                    <p>Explore capital budgeting, valuation models, risk assessment, and market mechanics.</p>
+                </div>
+                <div class="course-card">
+                    <h3>Auditing Principles</h3>
+                    <p>Understand internal control frameworks, risk evaluations, and audit objectives.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Free Weekly Resources & Gmail Capture -->
+        <section id="resources">
+            <div class="resource-box">
+                <div>
+                    <h3>Free Weekly Notes & Video Hub</h3>
+                    <p>Every week, Dr. Teferi Deyuu publishes brand-new study notes, practice questions, and video walkthroughs covering complex topics completely free of charge.</p>
+                </div>
+                <div class="resource-form">
+                    <form action="#" method="post">
+                        <input type="email" placeholder="Enter your Gmail address" required>
+                        <button type="submit" class="btn">Get Free Weekly Notes</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Portal Section -->
+        <section id="portal">
+            <div class="portal-section">
+                <h2>Secure Student Portal</h2>
+                <p>Log in to access your private exam banks, video archives, and downloadable coursework material.</p>
+                
+                <form action="#" method="post" class="portal-inputs">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address (Gmail)" required>
+                    
+                    <select name="position" id="position-select" onchange="handlePositionChange(this)" required>
+                        <option value="" disabled selected>Select Your Position</option>
+                        <option value="student">Student</option>
+                        <option value="professional">Working Professional</option>
+                        <option value="educator">Educator / Academic</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                    <div id="university-field">
+                        <input type="text" id="university-input" placeholder="Name of University">
+                    </div>
+
+                    <input type="password" placeholder="Access Password" required>
+                    
+                    <button type="submit" class="btn" style="margin-top: 6px;">Log In to Dashboard</button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p><strong>Online Accounting Coach</strong> by Dr. Teferi Deyuu &copy; 2026. All rights reserved.</p>
+        <p class="footer-sub">Empowering the next generation of financial leaders through academic excellence.</p>
+        <div class="social-links">
+            <a href="https://www.youtube.com/@accountingcoach2026" target="_blank" class="social-btn">YouTube Channel</a>
+            <a href="https://tiktok.com/@accountingcoach2026" target="_blank" class="social-btn">TikTok Profile</a>
+            <a href="https://t.me/drteferii" target="_blank" class="social-btn">Telegram Community</a>
+        </div>
+    </footer>
+
+</body>
+</html>
